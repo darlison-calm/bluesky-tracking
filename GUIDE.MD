@@ -8,18 +8,18 @@
   - Como isso muda seu programa, comparado a pedir uma página e receber uma resposta só?
   - O que você já sabe sobre as mensagens, e o que só verá conectando?
 
-- [ ] **2. Receber as primeiras mensagens**
+- [x] **2. Receber as primeiras mensagens**
   - Qual é o menor programa que prova que a conexão funciona?
   - Como ele vai parar depois de poucas mensagens?
 
-- [ ] **3. Entender uma mensagem**
+- [x] **3. Entender uma mensagem**
 
   *JSON: texto organizado em pares de nome e valor.*
   - Onde estão o texto, o autor, a data e o idioma?
   - Toda mensagem é um post novo? Que outras ações podem chegar?
   - Quais campos às vezes faltam?
 
-- [ ] **4. Escolher o que guardar**
+- [] **4. Escolher o que guardar**
   - De quais campos você precisa para alertar e para analisar depois?
   - O que identifica um post sem confundi-lo com outro?
   - Há várias datas na mensagem? O que cada uma significa?
