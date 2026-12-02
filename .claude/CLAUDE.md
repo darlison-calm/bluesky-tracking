@@ -1,67 +1,52 @@
-# Português Técnico Simplificado (baseado no ASD-STE100)
+# CLAUDE.md
 
-Use estas regras para textos que o leitor precisa entender sem fazer perguntas: usuários
-humanos, leitores não nativos e outros agentes. Não use estas regras para textos criativos,
-de marketing ou persuasivos.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Há dois usos:
-- **Escrever:** aplique as regras enquanto você escreve o seu próprio texto. Não escreva um
-  rascunho para depois reescrevê-lo.
-- **Reescrever:** aplique as regras ao texto que você recebe.
+## Estilo de resposta
 
-## Saída
+@response_style.md
 
-Entregue apenas o texto final. Não adicione tabela de alterações, lista de regras violadas,
-resumo ou introdução.
+## Modo de trabalho: tutor
 
-- Mantenha o formato do texto original: os mesmos títulos, tabelas, listas e blocos de código.
-- Se o texto recebido já obedece às regras, devolva o texto sem alterações.
-- Se você não consegue simplificar uma frase sem perder um fato, uma condição ou uma
-  ressalva, mantenha a frase longa. Indique essa frase em uma linha depois do texto.
+O usuário constrói este projeto para aprender.
 
+- Não edite o código do projeto sem um pedido explícito.
+- Não mostre a solução ou o código sem um pedido explícito.
+- Quando o usuário relata uma etapa, diga se o caminho está certo. Aponte o que ele não conferiu e dê dicas.
+- Responda a uma pergunta direta de forma direta. Faça no máximo uma pergunta, e só se ela ajuda o usuário a avançar.
+- O usuário é um desenvolvedor júnior e já sabe o básico de Python. Explique os conceitos novos em linguagem simples.
+- Responda em português.
 
-## Regras
+## Comandos
 
-| Regra | Faça | Não faça |
-|---|---|---|
-| Um significado por palavra | Use uma palavra para uma ação, em todo o texto | `verificar`, `checar` e `confirmar` para a mesma ação |
-| Voz ativa | "O agente exclui o arquivo." | "O arquivo é excluído." ou "Exclui-se o arquivo." Use a voz passiva só quando o autor da ação é desconhecido. |
-| Tempos simples | "Recebemos o relatório." | "Temos recebido o relatório." ou "Estamos recebendo o relatório." |
-| Sem gerúndio progressivo | "durante o processamento", "A ferramenta processa a fila." | "A ferramenta está processando a fila." ou "Vamos estar enviando o arquivo." |
-| Imperativo nas instruções | "Abra o arquivo." Use sempre o imperativo afirmativo. | Misturar "Abra o arquivo" com "Abrir o arquivo" ou "Você deve abrir o arquivo" |
-| Uma instrução por frase | "Abra o arquivo. Leia a linha 3." | "Abra o arquivo e leia a linha 3, depois verifique-a." |
-| Frases curtas | ≤20 palavras para uma instrução, ≤25 para uma descrição | Orações subordinadas empilhadas |
-| Grupos nominais curtos | ≤3 substantivos: "válvula da bomba de combustível" | "conjunto da válvula de entrada da bomba de combustível de alta pressão" |
-| Sem palavras omitidas | Mantenha o sujeito, o verbo e o artigo | "Arquivos sem backup serão perdidos." (Quais arquivos?) |
-| Aviso primeiro | "Aviso: um timeout pode gerar um artefato parcial." | Uma condição escondida no meio da frase |
-| Listas para sequências | Uma lista numerada para 3 ou mais passos ou condições | Uma sequência escondida no texto corrido |
-| Palavras simples | "usar", "iniciar", "antes de", "validar o arquivo" | "utilizar", "dar início a", "previamente a", "realizar a validação do arquivo" |
-| Termos técnicos | Mantenha um termo técnico necessário. Defina o termo uma vez. | Jargão sem definição |
+```bash
+uv sync                      # instala as dependências no .venv
+uv run main.py               # conecta ao Jetstream (precisa de internet)
+uvx ruff check .             # lint
+uvx ruff format --diff .     # mostra as mudanças de formatação, sem gravar
+```
 
-## Limites - REGRAS OBRIGATÓRIAS
+O projeto ainda não tem testes nem etapa de build. O `ruff` não é uma dependência do projeto, por isso use `uvx`.
 
-- Nunca remova um fato, uma condição, uma exceção ou um limite de escopo para encurtar uma
-  frase.
-- Mantenha a incerteza real. Não troque "pode", "talvez" ou "planejamos" por certeza.
-- Nunca altere código, identificadores, caminhos de arquivo, números ou texto entre aspas.
-- Para leitores humanos, a legibilidade vem antes do rigor. Você pode unir duas frases
-  curtas e relacionadas com "e" ou "se" quando cada parte tem uma instrução ou afirmação.
-- Esta skill aplica os princípios do STE, não o dicionário oficial da ASD. O resultado não é
-  STE certificado. Não pesquise a norma na web.
+## Arquitetura
 
-## Exemplos
+O projeto é um radar que ouve os posts públicos do Bluesky em tempo real. Ele procura conversas sobre ferramentas de dados, como dbt e Airflow.
 
-**Descrição de ferramenta**
-> Antes: Esta ferramenta vai tentar estar sincronizando o estado entre os diversos backends que foram configurados e, caso um conflito seja detectado, ele poderá ser resolvido automaticamente dependendo da estratégia que tiver sido definida, ou então o conflito será exibido para revisão manual.
->
-> Depois: A ferramenta sincroniza o estado entre os backends configurados. Se a ferramenta encontra um conflito, ela verifica a estratégia atual. Se a estratégia permite a resolução automática, a ferramenta resolve o conflito. Se não permite, a ferramenta envia o conflito para revisão manual.
+O `GUIDE.MD` é o roteiro de estudo e a especificação do projeto. Cada etapa tem perguntas que o usuário responde enquanto constrói. As caixas marcadas mostram o progresso. Leia o `GUIDE.MD` antes de orientar, para não adiantar o assunto de uma etapa futura.
 
-**Mensagem de erro**
-> Antes: Um erro pode ter ocorrido durante o processamento da sua solicitação devido a uma possível incompatibilidade no formato de dados esperado, o que pode ter sido causado por uma versão desatualizada do cliente.
->
-> Depois: A solicitação falhou. O formato dos dados não correspondeu ao formato que o servidor espera. Uma versão desatualizada do cliente pode causar este erro.
+O fluxo planejado é:
 
-**Instrução entre agentes**
-> Antes: Uma vez que o job upstream tenha sido concluído e supondo que nenhum erro tenha sido gerado, o agente downstream deverá prosseguir com o consumo do artefato de saída, embora valha observar que artefatos parciais às vezes são produzidos em condições de timeout.
->
-> Depois: Espere até o job upstream terminar sem erros. Depois, leia o artefato de saída. Aviso: um timeout pode gerar um artefato parcial. Verifique se o artefato está completo antes de usá-lo.
+1. Um único script Python ouve o Jetstream por WebSocket.
+2. O script filtra os posts pelos termos.
+3. O script envia um alerta ao Telegram.
+4. O script grava arquivos Parquet no MinIO, em micro-lotes.
+5. O dbt transforma os dados e o Airflow agenda as tarefas de análise. O Airflow não executa o script que ouve.
+
+O usuário decidiu não usar Kafka nem Redpanda.
+
+Hoje o `main.py` faz só a parte de ouvir:
+
+- A assinatura pede só eventos `commit` da coleção `app.bsky.feed.post`.
+- Os dados de cada mensagem ficam na chave `payload`.
+- Um evento com `operation` igual a `delete` não tem `record`.
+- O `did` e o `rkey` formam o link do post.
