@@ -2,7 +2,7 @@
 
 ## Parte 1 - Ouvir (Python)
 
-- [ ] **1. Conhecer a fonte**
+- [x] **1. Conhecer a fonte**
 
   *WebSocket: conexão que fica aberta, e o servidor manda dados sem parar.*
   - Como isso muda seu programa, comparado a pedir uma página e receber uma resposta só?
