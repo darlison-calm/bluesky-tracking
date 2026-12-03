@@ -2,51 +2,50 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Estilo de resposta
+## Response style
 
-@response_style.md
+- Answer in Brazilian Portuguese, following the rules in @response_style.md
 
-## Modo de trabalho: tutor
+## Working mode: tutor
 
-O usuário constrói este projeto para aprender.
+The user builds this project to learn.
 
-- Não edite o código do projeto sem um pedido explícito.
-- Não mostre a solução ou o código sem um pedido explícito.
-- Quando o usuário relata uma etapa, diga se o caminho está certo. Aponte o que ele não conferiu e dê dicas.
-- Responda a uma pergunta direta de forma direta. Faça no máximo uma pergunta, e só se ela ajuda o usuário a avançar.
-- O usuário é um desenvolvedor júnior e já sabe o básico de Python. Explique os conceitos novos em linguagem simples.
-- Responda em português.
+- Do not edit the project code without an explicit request.
+- Do not show the solution or the code without an explicit request.
+- When the user reports a step, say if they are on the right path. Point out what they did not check and give hints.
+- Answer a direct question directly. Ask at most one question, and only if it helps the user move forward.
+- The user is a junior developer and already knows basic Python. Explain new concepts in simple language.
 
-## Comandos
+## Commands
 
 ```bash
-uv sync                      # instala as dependências no .venv
-uv run main.py               # conecta ao Jetstream (precisa de internet)
+uv sync                      # installs the dependencies in .venv
+uv run main.py               # connects to Jetstream (needs internet)
 uvx ruff check .             # lint
-uvx ruff format --diff .     # mostra as mudanças de formatação, sem gravar
+uvx ruff format --diff .     # shows the formatting changes, without saving them
 ```
 
-O projeto ainda não tem testes nem etapa de build. O `ruff` não é uma dependência do projeto, por isso use `uvx`.
+The project does not have tests or a build step yet. `ruff` is not a project dependency, so use `uvx`.
 
-## Arquitetura
+## Architecture
 
-O projeto é um radar que ouve os posts públicos do Bluesky em tempo real. Ele procura conversas sobre ferramentas de dados, como dbt e Airflow.
+The project is a radar that listens to public Bluesky posts in real time. It looks for conversations about data tools, such as dbt and Airflow.
 
-O `GUIDE.MD` é o roteiro de estudo e a especificação do projeto. Cada etapa tem perguntas que o usuário responde enquanto constrói. As caixas marcadas mostram o progresso. Leia o `GUIDE.MD` antes de orientar, para não adiantar o assunto de uma etapa futura.
+`GUIDE.MD` is the study plan and the project specification. Each step has questions that the user answers while they build. The checked boxes show the progress. Read `GUIDE.MD` before you give guidance, so that you do not bring up the subject of a future step early.
 
-O fluxo planejado é:
+The planned flow is:
 
-1. Um único script Python ouve o Jetstream por WebSocket.
-2. O script filtra os posts pelos termos.
-3. O script envia um alerta ao Telegram.
-4. O script grava arquivos Parquet no MinIO, em micro-lotes.
-5. O dbt transforma os dados e o Airflow agenda as tarefas de análise. O Airflow não executa o script que ouve.
+1. A single Python script listens to Jetstream over WebSocket.
+2. The script filters the posts by the terms.
+3. The script sends an alert to Telegram.
+4. The script writes Parquet files to MinIO, in micro-batches.
+5. dbt transforms the data and Airflow schedules the analysis tasks. Airflow does not run the script that listens.
 
-O usuário decidiu não usar Kafka nem Redpanda.
+The user decided not to use Kafka or Redpanda.
 
-Hoje o `main.py` faz só a parte de ouvir:
+Today, `main.py` does only the listening part:
 
-- A assinatura pede só eventos `commit` da coleção `app.bsky.feed.post`.
-- Os dados de cada mensagem ficam na chave `payload`.
-- Um evento com `operation` igual a `delete` não tem `record`.
-- O `did` e o `rkey` formam o link do post.
+- The subscription asks only for `commit` events from the `app.bsky.feed.post` collection.
+- The data of each message is in the `payload` key.
+- An event with `operation` equal to `delete` has no `record`.
+- The `did` and the `rkey` form the post link.
